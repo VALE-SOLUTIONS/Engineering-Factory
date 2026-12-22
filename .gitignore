@@ -1,0 +1,11 @@
+# Local configuration and generated artifacts must not enter the repository.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+local/
+artifacts/
+logs/
+__pycache__/
+.venv/
