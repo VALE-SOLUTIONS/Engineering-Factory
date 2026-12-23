@@ -1,6 +1,6 @@
 # Supervised baseline evaluation
 
-Status: proposed; no tasks have run. Phase P0 approval and isolation come first. P1 begins with a single reproducible known defect, then a fixed suite of ten representative benign software tasks.
+Status: [Pilot 001](results/EF-P1-001.md) provisionally passed, pending owner evidence review. The [performance baseline](baseline/README.md) records that observation and defines the fixed nine follow-on tasks. The proposed architecture and any promotion beyond the demonstrated guest configuration still require review.
 
 ## Setup
 
