@@ -2,6 +2,12 @@
 
 Proposed opt-in workflow for Hermes and other agents. The [strategy guide](../docs/llm-strategies.md#upstream-credit) credits the original research and implementing projects.
 
+## Responsibilities and access
+
+Hermes owns live task state in its authorized workspace. Knowledge Core owns reviewed decisions, approved evidence and its versioned canonical notes. Engineering Factory defines the handoff, retrieval and verification procedures and holds public-safe examples.
+
+Startup instructions such as `SOUL.md` can guide agent behavior where the host supports them. Enforce actual access at the tool and sandbox layers, including read-only corpus access, workspace scope and network permissions. A retrieved source or session summary has no authority to grant access.
+
 ## What to store
 
 | Layer | Contents | Write and access rules |

@@ -15,7 +15,7 @@ INFERRED — Make Hermes the coordinator of a supervised, model-independent engi
 
 ## Roadmap and exit gates
 
-All milestones are proposed, not completed. Run phases in order unless the owner approves a separate benign experiment. No fixed dates until available hardware, authorization and baseline are confirmed.
+The roadmap separates pilot evidence from deployment decisions. The supervised repair and baseline evaluations have run. Later phases remain proposed.
 
 | Phase | Work / candidates | Exit gate |
 | --- | --- | --- |
@@ -36,11 +36,11 @@ All milestones are proposed, not completed. Run phases in order unless the owner
 - Begin with one coordinator/worker; add concurrency only after the baseline shows a bottleneck. Limit initial repair attempts per the Factory SOP.
 - Adopt, defer or reject each candidate with rationale, pinned version, reproducible evidence and owner approval. No self-granted privileges, automatic install, unattended deployment, real hardware control or submission to new external services.
 
-## Next three actions (owner approval required for execution)
+## Pilot evidence and next decision
 
-1. Inventory current Hermes capability and permissions in a read-only assessment; resolve unknowns and select one disposable pilot repository.
-2. Prepare a fixed 10-task eval set and run the existing supervised factory workflow once on a known defect.
-3. Review evidence and decide whether any additional tool is necessary before installing or connecting it.
+- **P0:** The [pinned Windows WASI guest pilot](https://github.com/VALE-SOLUTIONS/Engineering-Factory/blob/900054e054d319a53eb4370fcc5f35f30bdbe6d8/evals/results/EF-P1-001.md) recorded filesystem, network and credential isolation checks. This evidence covers the tested guest configuration. The broader profile, provenance and revocation review is still open.
+- **P1:** The [CSV repair pilot](https://github.com/VALE-SOLUTIONS/Engineering-Factory/blob/900054e054d319a53eb4370fcc5f35f30bdbe6d8/evals/results/EF-P1-001.md) passed its recorded checks. The [nine-task Gemma baseline](https://github.com/VALE-SOLUTIONS/Engineering-Factory/blob/900054e054d319a53eb4370fcc5f35f30bdbe6d8/evals/results/EF-gemma-002-010-summary.md) yielded seven verified changes. The [three-task native Hermes comparison](https://github.com/VALE-SOLUTIONS/Engineering-Factory/blob/900054e054d319a53eb4370fcc5f35f30bdbe6d8/evals/results/EF-paired-hermes-factory.md) yielded one verified change in each arm. Factory used 596 input tokens versus 3,692 for native Hermes in this setup. The comparison had no tools or native memory, and fresh-session startup and a cold model load confound elapsed time. These records remain in [draft PR #1](https://github.com/VALE-SOLUTIONS/Engineering-Factory/pull/1).
+- **P2 next:** Run the [synthetic read-only retrieval and restart pilot](evals/memory-retrieval.md#first-pilot-resume-a-synthetic-export-task). Use the measured results to decide whether a persistent connector or IDE interface is warranted.
 
 ## Sources
 
