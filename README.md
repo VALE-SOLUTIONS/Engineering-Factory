@@ -1,6 +1,6 @@
 # VALE Engineering Factory
 
-Private, model-independent operational infrastructure for Vale Remote Solutions. Hermes is the proposed coordinator; verified outputs and human acceptance, not a specific model, define successful work.
+Model-independent operational infrastructure for Vale Remote Solutions. Hermes is the proposed coordinator; verified outputs and human acceptance, not a specific model, define successful work.
 
 **Status: documentation and supervised pilot preparation.** No agent runtime, scheduled automation, connector, installed skill, CI workflow, or external integration is enabled by this initialization.
 
@@ -11,6 +11,8 @@ Private, model-independent operational infrastructure for Vale Remote Solutions.
 - [Trusted agent and supply-chain policy](policies/agent-supply-chain.md) — proposed security gates.
 - [Defect-repair workflow](workflows/defect-repair.md) — reproducible software repair and independent verification.
 - [Pilot evaluation plan](evals/README.md) — baseline first, before adding more infrastructure.
+- [LLM strategies and upstream credit](docs/llm-strategies.md)
+- [LLM memory and durable handoffs](workflows/llm-memory.md)
 - [Task evidence template](templates/task-evidence.md) — durable, scoped handoff and review.
 - [Repository boundaries and migration provenance](docs/repository-boundaries.md)
 
