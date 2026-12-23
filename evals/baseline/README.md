@@ -19,6 +19,8 @@
 
 The [two-task local alternate-model comparison](../results/EF-alternate-002-010.md) is preserved separately. The [combined nine-task Gemma summary](../results/EF-gemma-002-010-summary.md) adds the seven later attempts without rerunning 002 or 010. The pinned runner repeats mutant and correct-reference checks after reapplication for 010; in `--remaining` mode it reruns both frozen acceptance checks after reapplication for 003–009.
 
+The [paired native-Hermes vs. Factory comparison](../results/EF-paired-hermes-factory.md) uses three separate frozen tasks (`paired_cases.py`) and is recorded apart from the nine-task baseline above. It is manual and optional.
+
 ## Replay under the tested conditions
 
 This is an optional, manually invoked repository workflow. It does not hook into Hermes, alter skills or permissions, or participate in normal task execution.

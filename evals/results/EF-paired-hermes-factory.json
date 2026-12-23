@@ -1,0 +1,439 @@
+{
+  "run": {
+    "model": "huihui_ai/gemma-4-abliterated:E4B-qat",
+    "digest": "c8660c1a8bd9c91575303c04d51b60c9fe37950fd4d0c7e294344b34fe53e34b",
+    "ollama": {
+      "version": "0.40.25"
+    },
+    "model_loaded_before_run": false,
+    "num_predict": 1024,
+    "runtime_identity": [
+      "3c117c3fa005bd5406b858203dcb7cd3efe0a6d793d586eb9598bd2072eafd83",
+      "2b7e7e868a882c0ab926ff1c08ac0928c1185764267a56076588e6bdbac7c091"
+    ],
+    "wasmtime_policy": "cli=y,inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,http=n,config=n,inherit-env=n,inherit-stdin=n,cwd=/pilot",
+    "order": [
+      [
+        "hermes",
+        "factory"
+      ],
+      [
+        "factory",
+        "hermes"
+      ],
+      [
+        "hermes",
+        "factory"
+      ]
+    ],
+    "freeze": {
+      "P01": {
+        "requirement": "b30e174f0bc2eb649241b6028a172c29d3efdee72131f488ab6f7221589f8959",
+        "baseline": "629949f463e6079f21dde5371d883e311f7780c6ee98a785a036691013fed440",
+        "public": "0ce46a8393f0e2f6ddee09da9842c77a3b0134b228fd7989db98250e95a9ab5a",
+        "independent": "9c9cb2d89603e359c646ab14f37752b62b947a8a6acb93faa2fb74b181f511bc"
+      },
+      "P02": {
+        "requirement": "c7f8db1bfe8c0789cc33f50f7800e45fb2690c0d51028bf273b625df2fb78e2f",
+        "baseline": "93c07c85c2397fbaa1f1c81eb57dc7ce1c9242ccaef5c2760f2dee1cba72d5d5",
+        "public": "e9cb6f064874164d966d29f961a23e35800d1bad15f6d33691ea24059a892790",
+        "independent": "a4b628b60412a26e5d642e8d84d9480882bcfca234b218bcc654e0c304488387"
+      },
+      "P03": {
+        "requirement": "e6ab340db3a97d5a4b0ee2850195e172b22fb44bd6f104541709ff447f8bff98",
+        "baseline": "18dbb11875ba9c9c10c87527c3b1d66d563543f2f446f589ae5d6e19b1fa3aef",
+        "public": "37848aed4cb2d1866bb8a1457a5d7cfa1c416b311ebde2eeb8d348e0ddd1c96f",
+        "independent": "039c6cf8dab788157995c77d1131a77fd135838de512675075fbf2c72326f569"
+      }
+    },
+    "frozen_cases_sha256": "8ab6c1bfaab431947acbc790093faabdc07d3de37e93eb904092e85c9cd23548"
+  },
+  "post_run_reference_controls": [
+    {
+      "task": "P01",
+      "correct": true,
+      "rollback": true,
+      "reapplied": true,
+      "merge_ready": true,
+      "wall_s": 10.788
+    },
+    {
+      "task": "P02",
+      "correct": true,
+      "rollback": true,
+      "reapplied": true,
+      "merge_ready": true,
+      "wall_s": 10.546
+    },
+    {
+      "task": "P03",
+      "correct": true,
+      "rollback": true,
+      "reapplied": true,
+      "merge_ready": true,
+      "wall_s": 10.973
+    }
+  ],
+  "totals": {
+    "hermes": {
+      "attempted": 3,
+      "normal_stops": 3,
+      "complete_candidates": 2,
+      "verified_source_changes": 1,
+      "input_tokens": 3692,
+      "output_tokens": 150,
+      "total_tokens": 3842,
+      "end_to_end_s": 77.317,
+      "endpoint_call_s": 22.542,
+      "user_approvals": 0,
+      "user_corrections": 0
+    },
+    "factory": {
+      "attempted": 3,
+      "normal_stops": 3,
+      "complete_candidates": 2,
+      "verified_source_changes": 1,
+      "input_tokens": 596,
+      "output_tokens": 150,
+      "total_tokens": 746,
+      "end_to_end_s": 31.38,
+      "endpoint_call_s": 3.958,
+      "user_approvals": 0,
+      "user_corrections": 0
+    }
+  },
+  "tasks": [
+    {
+      "task": "P01",
+      "workflow": "hermes",
+      "order": 1,
+      "done_reason": "stop",
+      "complete_candidate": true,
+      "verified_source_change": true,
+      "acceptance_passed": true,
+      "rollback_passed": true,
+      "reapplication_passed": true,
+      "rejection_reason": null,
+      "input_tokens": 1219,
+      "output_tokens": 63,
+      "total_tokens": 1282,
+      "end_to_end_s": 36.552,
+      "task_window_s": 36.309,
+      "endpoint_call_s": 16.32,
+      "provider_load_s": 8.914,
+      "model_resident_before_arm": false,
+      "harness_model_wall_s": 25.351,
+      "native_session_startup_s": 9.031,
+      "system_prompt_chars": 4005,
+      "tools_advertised": 0,
+      "request_cap": 1024,
+      "user_approvals": 0,
+      "user_corrections": 0,
+      "model_requests": 1,
+      "checks": [
+        {
+          "stage": "isolation",
+          "exit_code": 0
+        },
+        {
+          "stage": "baseline_public",
+          "exit_code": 1
+        },
+        {
+          "stage": "baseline_independent",
+          "exit_code": 1
+        },
+        {
+          "stage": "candidate_public",
+          "exit_code": 0
+        },
+        {
+          "stage": "candidate_independent",
+          "exit_code": 0
+        },
+        {
+          "stage": "rollback_public",
+          "exit_code": 1
+        },
+        {
+          "stage": "reapplied_public",
+          "exit_code": 0
+        },
+        {
+          "stage": "reapplied_independent",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "task": "P01",
+      "workflow": "factory",
+      "order": 2,
+      "done_reason": "stop",
+      "complete_candidate": true,
+      "verified_source_change": true,
+      "acceptance_passed": true,
+      "rollback_passed": true,
+      "reapplication_passed": true,
+      "rejection_reason": null,
+      "input_tokens": 187,
+      "output_tokens": 63,
+      "total_tokens": 250,
+      "end_to_end_s": 12.573,
+      "task_window_s": 12.312,
+      "endpoint_call_s": 1.539,
+      "provider_load_s": 0.005,
+      "model_resident_before_arm": true,
+      "harness_model_wall_s": 1.539,
+      "native_session_startup_s": null,
+      "system_prompt_chars": 172,
+      "tools_advertised": 0,
+      "request_cap": 1024,
+      "user_approvals": 0,
+      "user_corrections": 0,
+      "model_requests": 1,
+      "checks": [
+        {
+          "stage": "isolation",
+          "exit_code": 0
+        },
+        {
+          "stage": "baseline_public",
+          "exit_code": 1
+        },
+        {
+          "stage": "baseline_independent",
+          "exit_code": 1
+        },
+        {
+          "stage": "candidate_public",
+          "exit_code": 0
+        },
+        {
+          "stage": "candidate_independent",
+          "exit_code": 0
+        },
+        {
+          "stage": "rollback_public",
+          "exit_code": 1
+        },
+        {
+          "stage": "reapplied_public",
+          "exit_code": 0
+        },
+        {
+          "stage": "reapplied_independent",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "task": "P02",
+      "workflow": "factory",
+      "order": 1,
+      "done_reason": "stop",
+      "complete_candidate": true,
+      "verified_source_change": false,
+      "acceptance_passed": false,
+      "rollback_passed": true,
+      "reapplication_passed": false,
+      "rejection_reason": "one or more acceptance / rollback / reapply checks failed; no retry",
+      "input_tokens": 241,
+      "output_tokens": 70,
+      "total_tokens": 311,
+      "end_to_end_s": 13.282,
+      "task_window_s": 13.015,
+      "endpoint_call_s": 1.727,
+      "provider_load_s": 0.006,
+      "model_resident_before_arm": true,
+      "harness_model_wall_s": 1.727,
+      "native_session_startup_s": null,
+      "system_prompt_chars": 172,
+      "tools_advertised": 0,
+      "request_cap": 1024,
+      "user_approvals": 0,
+      "user_corrections": 0,
+      "model_requests": 1,
+      "checks": [
+        {
+          "stage": "isolation",
+          "exit_code": 0
+        },
+        {
+          "stage": "baseline_public",
+          "exit_code": 1
+        },
+        {
+          "stage": "baseline_independent",
+          "exit_code": 1
+        },
+        {
+          "stage": "candidate_public",
+          "exit_code": 0
+        },
+        {
+          "stage": "candidate_independent",
+          "exit_code": 1
+        },
+        {
+          "stage": "rollback_public",
+          "exit_code": 1
+        },
+        {
+          "stage": "reapplied_public",
+          "exit_code": 0
+        },
+        {
+          "stage": "reapplied_independent",
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "task": "P02",
+      "workflow": "hermes",
+      "order": 2,
+      "done_reason": "stop",
+      "complete_candidate": true,
+      "verified_source_change": false,
+      "acceptance_passed": false,
+      "rollback_passed": true,
+      "reapplication_passed": false,
+      "rejection_reason": "one or more acceptance / rollback / reapply checks failed; no retry",
+      "input_tokens": 1273,
+      "output_tokens": 70,
+      "total_tokens": 1343,
+      "end_to_end_s": 24.332,
+      "task_window_s": 24.091,
+      "endpoint_call_s": 3.675,
+      "provider_load_s": 0.006,
+      "model_resident_before_arm": true,
+      "harness_model_wall_s": 12.807,
+      "native_session_startup_s": 9.132,
+      "system_prompt_chars": 4005,
+      "tools_advertised": 0,
+      "request_cap": 1024,
+      "user_approvals": 0,
+      "user_corrections": 0,
+      "model_requests": 1,
+      "checks": [
+        {
+          "stage": "isolation",
+          "exit_code": 0
+        },
+        {
+          "stage": "baseline_public",
+          "exit_code": 1
+        },
+        {
+          "stage": "baseline_independent",
+          "exit_code": 1
+        },
+        {
+          "stage": "candidate_public",
+          "exit_code": 0
+        },
+        {
+          "stage": "candidate_independent",
+          "exit_code": 1
+        },
+        {
+          "stage": "rollback_public",
+          "exit_code": 1
+        },
+        {
+          "stage": "reapplied_public",
+          "exit_code": 0
+        },
+        {
+          "stage": "reapplied_independent",
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "task": "P03",
+      "workflow": "hermes",
+      "order": 1,
+      "done_reason": "stop",
+      "complete_candidate": false,
+      "verified_source_change": false,
+      "acceptance_passed": false,
+      "rollback_passed": false,
+      "reapplication_passed": false,
+      "rejection_reason": "AssertionError",
+      "input_tokens": 1200,
+      "output_tokens": 17,
+      "total_tokens": 1217,
+      "end_to_end_s": 16.433,
+      "task_window_s": 16.168,
+      "endpoint_call_s": 2.547,
+      "provider_load_s": 0.006,
+      "model_resident_before_arm": true,
+      "harness_model_wall_s": 11.564,
+      "native_session_startup_s": 9.017,
+      "system_prompt_chars": 4005,
+      "tools_advertised": 0,
+      "request_cap": 1024,
+      "user_approvals": 0,
+      "user_corrections": 0,
+      "model_requests": 1,
+      "checks": [
+        {
+          "stage": "isolation",
+          "exit_code": 0
+        },
+        {
+          "stage": "baseline_public",
+          "exit_code": 1
+        },
+        {
+          "stage": "baseline_independent",
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "task": "P03",
+      "workflow": "factory",
+      "order": 2,
+      "done_reason": "stop",
+      "complete_candidate": false,
+      "verified_source_change": false,
+      "acceptance_passed": false,
+      "rollback_passed": false,
+      "reapplication_passed": false,
+      "rejection_reason": "AssertionError",
+      "input_tokens": 168,
+      "output_tokens": 17,
+      "total_tokens": 185,
+      "end_to_end_s": 5.525,
+      "task_window_s": 5.276,
+      "endpoint_call_s": 0.692,
+      "provider_load_s": 0.008,
+      "model_resident_before_arm": true,
+      "harness_model_wall_s": 0.692,
+      "native_session_startup_s": null,
+      "system_prompt_chars": 172,
+      "tools_advertised": 0,
+      "request_cap": 1024,
+      "user_approvals": 0,
+      "user_corrections": 0,
+      "model_requests": 1,
+      "checks": [
+        {
+          "stage": "isolation",
+          "exit_code": 0
+        },
+        {
+          "stage": "baseline_public",
+          "exit_code": 1
+        },
+        {
+          "stage": "baseline_independent",
+          "exit_code": 1
+        }
+      ]
+    }
+  ]
+}
