@@ -36,11 +36,17 @@ All milestones are proposed, not completed. Run phases in order unless the owner
 - Begin with one coordinator/worker; add concurrency only after the baseline shows a bottleneck. Limit initial repair attempts per the Factory SOP.
 - Adopt, defer or reject each candidate with rationale, pinned version, reproducible evidence and owner approval. No self-granted privileges, automatic install, unattended deployment, real hardware control or submission to new external services.
 
-## Next three actions (owner approval required for execution)
+## Current evidence
 
-1. Inventory current Hermes capability and permissions in a read-only assessment; resolve unknowns and select one disposable pilot repository.
-2. Prepare a fixed 10-task eval set and run the existing supervised factory workflow once on a known defect.
-3. Review evidence and decide whether any additional tool is necessary before installing or connecting it.
+- [Pilot 001](evals/results/EF-P1-001.md) is provisionally passed pending owner evidence review and serves as the first supervised performance observation.
+- [Wasmtime](docs/runtime-candidates.md) is a validated candidate only for the pinned Python WASI guest configuration that passed the isolation checks. This is not permission to enable it by default or broaden access.
+- [Baseline suite and results](evals/baseline/README.md) preserve the fixed synthetic cases and the single-worker measurements. Do not progress to multi-agent orchestration before owner review of those results.
+
+## Next decisions (owner review required)
+
+1. Review the Pilot 001 evidence and confirm the demonstrated runtime boundary; the broader P0 trust and provenance gate remains open.
+2. Review the frozen follow-on results, including incomplete responses, and decide whether a separately measured single-worker rerun is warranted.
+3. Defer new integrations and orchestration until a reviewed baseline shows a need.
 
 ## Sources
 

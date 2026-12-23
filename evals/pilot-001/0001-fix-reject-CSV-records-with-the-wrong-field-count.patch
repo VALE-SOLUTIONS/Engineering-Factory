@@ -1,0 +1,21 @@
+From a5b14eee5e80aa211732eed36a3f863aed9e21c4 Mon Sep 17 00:00:00 2001
+From: Engineering Factory Fixture <fixture@example.invalid>
+Date: Tue, 22 Dec 2026 18:45:10 -0700
+Subject: [PATCH] fix: reject CSV records with the wrong field count
+
+---
+ csv_importer.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/csv_importer.py b/csv_importer.py
+index 1125d0a..90078c4 100644
+--- a/csv_importer.py
++++ b/csv_importer.py
+@@ -7,5 +7,7 @@ def read_rows(source):
+         raise ValueError('expected header id,label')
+     rows = []
+     for record in records:
++        if len(record) != 2:
++            raise ValueError(f'line {records.line_num}: expected 2 fields, got {len(record)}')
+         rows.append(tuple(record))
+     return rows
