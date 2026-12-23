@@ -17,7 +17,7 @@
 
 [Tasks 002 and 010](../results/EF-controls-002-010.md) also have a separate, no-inference control run. Copy `controls.py` alongside the baseline scripts and run it with the pinned launcher and a fresh disposable output directory. Do not count these runs as model completions.
 
-The [two-task local alternate-model comparison](../results/EF-alternate-002-010.md) is recorded separately from both baselines and the controls. Its runner pins the installed model and, for 010, repeats the same mutant and correct-reference checks after reapplication.
+The [two-task local alternate-model comparison](../results/EF-alternate-002-010.md) is preserved separately. The [combined nine-task Gemma summary](../results/EF-gemma-002-010-summary.md) adds the seven later attempts without rerunning 002 or 010. The pinned runner repeats mutant and correct-reference checks after reapplication for 010; in `--remaining` mode it reruns both frozen acceptance checks after reapplication for 003–009.
 
 ## Replay under the tested conditions
 

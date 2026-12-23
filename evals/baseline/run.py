@@ -110,6 +110,9 @@ def guard(module, name, logs):
                  'stdout': stdout.getvalue(), 'stderr': stderr.getvalue()})
     if before != {p.name: sha(p) for p in module.WORK.glob('*.py')}:
         raise RuntimeError('fixture or verifier was changed by the guest; stop')
+    if run.returncode not in (0, 1) or (run.returncode == 1 and
+            not run.stderr.lstrip().startswith('Traceback (most recent call last):')):
+        raise RuntimeError(f'guest runtime failed in {name} (exit {run.returncode}); stop')
     return run
 
 
@@ -143,7 +146,7 @@ def generation_counts(message):
 
 
 def execute(runtime, output, task, num_predict=400, *, control_source=None, model=MODEL,
-            replay_mutant=False):
+            replay_mutant=False, replay_public=False):
     task_id, title, spec, original, public, oracle = task
     mutant = task_id == '010'
     root = output / task_id
@@ -267,8 +270,13 @@ def execute(runtime, output, task, num_predict=400, *, control_source=None, mode
             reapplied = (reapplied and bad.returncode == 1 and result['reapplied_mutant_assertion']
                          and good.returncode == 0)
     else:
+        public_after = guard(runtime, 'public', logs) if replay_public else None
         replay = guard(runtime, 'oracle', logs)
         reapplied = (replay.returncode == 0 and 'ORACLE_PASS' in replay.stdout)
+        if public_after is not None:
+            result['reapplied_public_exit'] = public_after.returncode
+            result['reapplied_independent_exit'] = replay.returncode
+            reapplied = reapplied and public_after.returncode == 0 and 'PUBLIC_PASS' in public_after.stdout
     result['reapplied'] = reapplied and git(root, work, 'rev-parse', 'HEAD') == result['candidate'] and not git(root, work, 'status', '--porcelain', '--untracked-files=no')
     result['merge_ready'] = result['correct'] and result['rollback'] and result['reapplied']
     if not result['merge_ready']:
