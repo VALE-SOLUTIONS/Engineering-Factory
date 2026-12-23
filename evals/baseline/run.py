@@ -142,7 +142,7 @@ def generation_counts(message):
             'source_like_chars': source_chars, 'duplicate_visible_lines': repetitions}
 
 
-def execute(runtime, output, task, num_predict=400):
+def execute(runtime, output, task, num_predict=400, *, control_source=None):
     task_id, title, spec, original, public, oracle = task
     mutant = task_id == '010'
     root = output / task_id
@@ -189,22 +189,27 @@ def execute(runtime, output, task, num_predict=400):
                                          {'role': 'user', 'content': prompt}],
                'think': False, 'stream': False, 'keep_alive': '10m',
                'options': {'seed': 1, 'temperature': 0, 'num_ctx': 2048, 'num_predict': num_predict}}
-    sent = time.perf_counter()
-    response = request('/api/chat', payload)
-    inference_s = round(time.perf_counter() - sent, 3)
+    if control_source is None:
+        sent = time.perf_counter()
+        response = request('/api/chat', payload)
+        metrics = {'mode': 'model', 'input_tokens': response['prompt_eval_count'],
+                   'output_tokens': response['eval_count'], 'inference_wall_s': round(time.perf_counter() - sent, 3),
+                   'provider_load_s': round(response.get('load_duration', 0) / 1e9, 3),
+                   'done_reason': response.get('done_reason'),
+                   'generation_counts': generation_counts(response['message'])}
+        answer = response['message']['content'].strip()
+    else:
+        metrics = {'mode': 'hand-written control', 'input_tokens': 0, 'output_tokens': 0,
+                   'inference_wall_s': None, 'provider_load_s': None, 'done_reason': None}
+        answer = control_source.strip()
     result = {'task': task_id, 'title': title, 'baseline': baseline_rev, 'candidate': None,
-              'input_tokens': response['prompt_eval_count'], 'output_tokens': response['eval_count'],
-              'inference_wall_s': inference_s, 'provider_load_s': round(response.get('load_duration', 0) / 1e9, 3),
               'provider_cost_usd': 0, 'task_human_interventions': 0, 'correct': False, 'rollback': False,
-              'reapplied': False, 'complete_candidate': False, 'merge_ready': False,
-              'done_reason': response.get('done_reason'),
-              'generation_counts': generation_counts(response['message'])}
-    answer = response['message']['content'].strip()
+              'reapplied': False, 'complete_candidate': False, 'merge_ready': False, **metrics}
     fence = re.fullmatch(r'```(?:python|py)?\s*\n(.*?)\n```', answer, flags=re.S)
     answer = ((fence.group(1) if fence else answer).strip() + '\n')
     name = 'added_test.py' if mutant else 'fixture.py'
     try:
-        if response.get('done_reason') != 'stop':
+        if control_source is None and result['done_reason'] != 'stop':
             raise ValueError('incomplete model response')
         validate(answer, mutant)
     except (SyntaxError, AssertionError, ValueError) as err:

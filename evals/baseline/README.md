@@ -13,6 +13,10 @@
 - Correctness requires the public test and an acceptance oracle written from the contract before model inference, plus rollback and reapplication. The refactor task checks structure and behavior; the test-only task requires the new test to fail on the mutant and pass against frozen correct behavior without changing implementation. An unavailable check, rejected candidate, or failed check is not a pass. No prompt tuning or success-only retries.
 - **Wall time** starts before the per-task isolation probe and ends after verification or rejection (includes one model call; excludes initial fixture staging, review, and publication). **Model time** is the measured local API call and includes load time when applicable. **Tokens** are Ollama's actual prompt and generated token counters, not tokenizer estimates or Hermes coordinator usage. **Direct provider cost** is $0 for localhost inference; host energy, amortization, and the separate coordinator's model cost were not metered. **Human interventions** count interactive approvals or manual changes within a task; shared authorization or command approvals are listed separately.
 
+## Hand-written controls
+
+[Tasks 002 and 010](../results/EF-controls-002-010.md) also have a separate, no-inference control run. Copy `controls.py` alongside the baseline scripts and run it with the pinned launcher and a fresh disposable output directory. Do not count these runs as model completions.
+
 ## Replay under the tested conditions
 
 This is an optional, manually invoked repository workflow. It does not hook into Hermes, alter skills or permissions, or participate in normal task execution.

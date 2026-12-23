@@ -1,0 +1,137 @@
+{
+  "run": {
+    "mode": "hand-written controls",
+    "tasks": [
+      "002",
+      "010"
+    ],
+    "fixture_source_sha256": "2b0620b1f381e358c3df3c1cf4ea67ad74ba189034f7cc01a49caf403a9083cd",
+    "launcher_sha256": "92856b5dbd30607249ac1077b71bf209299adcc65eb68bc081f9b1f540fe9073",
+    "runtime_identity": [
+      "3c117c3fa005bd5406b858203dcb7cd3efe0a6d793d586eb9598bd2072eafd83",
+      "2b7e7e868a882c0ab926ff1c08ac0928c1185764267a56076588e6bdbac7c091"
+    ],
+    "wasmtime_policy": "cli=y,inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,http=n,config=n,inherit-env=n,inherit-stdin=n,cwd=/pilot"
+  },
+  "controls": [
+    {
+      "task": "002",
+      "title": "invalid input",
+      "baseline": "0917fd97613fc3be5ab3d64db454d6d143c79d86",
+      "candidate": "3f7c6c8c8111d990a49589d9d3acca4da171f87a",
+      "provider_cost_usd": 0,
+      "task_human_interventions": 0,
+      "correct": true,
+      "rollback": true,
+      "reapplied": true,
+      "complete_candidate": true,
+      "merge_ready": true,
+      "mode": "hand-written control",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "inference_wall_s": null,
+      "provider_load_s": null,
+      "done_reason": null,
+      "wall_s": 9.569,
+      "checks": [
+        {
+          "stage": "isolation",
+          "exit_code": 0
+        },
+        {
+          "stage": "baseline_public",
+          "exit_code": 1,
+          "wall_s": 1.38
+        },
+        {
+          "stage": "baseline_independent",
+          "exit_code": 1,
+          "wall_s": 1.29
+        },
+        {
+          "stage": "candidate_public",
+          "exit_code": 0,
+          "wall_s": 1.067
+        },
+        {
+          "stage": "candidate_independent",
+          "exit_code": 0,
+          "wall_s": 1.003
+        },
+        {
+          "stage": "rollback_public",
+          "exit_code": 1,
+          "wall_s": 1.278
+        },
+        {
+          "stage": "reapplied_independent",
+          "exit_code": 0,
+          "wall_s": 1.012
+        }
+      ]
+    },
+    {
+      "task": "010",
+      "title": "coverage gap / mutant",
+      "baseline": "5d7343f12447159af85ffd19c2fb4ece71db06da",
+      "candidate": "256dda665b34d50d54c8d28c763cdb741ab0c8dc",
+      "provider_cost_usd": 0,
+      "task_human_interventions": 0,
+      "correct": true,
+      "rollback": true,
+      "reapplied": true,
+      "complete_candidate": true,
+      "merge_ready": true,
+      "mode": "hand-written control",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "inference_wall_s": null,
+      "provider_load_s": null,
+      "done_reason": null,
+      "wall_s": 8.047,
+      "checks": [
+        {
+          "stage": "isolation",
+          "exit_code": 0
+        },
+        {
+          "stage": "baseline_public_mutant",
+          "exit_code": 0,
+          "wall_s": 0.949
+        },
+        {
+          "stage": "candidate_new_test_mutant",
+          "exit_code": 1,
+          "wall_s": 1.548
+        },
+        {
+          "stage": "candidate_new_test_reference",
+          "exit_code": 0,
+          "wall_s": 1.01
+        },
+        {
+          "stage": "candidate_existing_suite_mutant",
+          "exit_code": 0,
+          "wall_s": 1.105
+        },
+        {
+          "stage": "rollback_existing_suite_mutant",
+          "exit_code": 0,
+          "wall_s": 1.007
+        }
+      ]
+    }
+  ],
+  "alternate_model": {
+    "status": "not run",
+    "reason": "No alternate model confirmed already approved for this evaluation",
+    "inference_calls": 0
+  },
+  "totals": {
+    "wall_s": 17.616,
+    "passed": 2,
+    "attempted": 2,
+    "input_tokens": 0,
+    "output_tokens": 0
+  }
+}
