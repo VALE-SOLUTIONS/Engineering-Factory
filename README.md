@@ -13,6 +13,7 @@ Private, model-independent operational infrastructure for Vale Remote Solutions.
 - [Pilot evaluation plan](evals/README.md) — baseline first, before adding more infrastructure.
 - [Task evidence template](templates/task-evidence.md) — durable, scoped handoff and review.
 - [Repository boundaries and migration provenance](docs/repository-boundaries.md)
+- [Tooling shortlist — 2026-12-23](docs/tooling-shortlist-2026-12-23.md) — candidates and proposed checks.
 
 [Knowledge Core](https://github.com/VALE-SOLUTIONS/Internal_Knowledge_Database) owns curated research, evidence, company knowledge, and historical lessons. Engineering Factory owns operational workflows, policies, configuration and implementation plans; project repositories own their code and deliverables. Do not duplicate source notes or copy raw conversations or credentials into either repository.
 
