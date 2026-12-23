@@ -113,7 +113,36 @@ def guard(module, name, logs):
     return run
 
 
-def execute(runtime, output, task):
+def generation_counts(message):
+    """Aggregate counts only; no model reasoning or rejected response is retained."""
+    content = message.get('content') or ''
+    thinking = message.get('thinking') or ''
+    inline = re.compile(r'<think>(.*?)(?:</think>|\Z)', re.S)
+    inline_words = sum(len(s.split()) for s in inline.findall(content))
+    visible = inline.sub('', content)
+    source_chars = prose_words = code_lines = repetitions = 0
+    source_block = False
+    seen = set()
+    for line in visible.splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        normalized = ' '.join(stripped.casefold().split())
+        repetitions += normalized in seen
+        seen.add(normalized)
+        if stripped in ('```python', '```py', '```'):
+            source_block = not source_block
+        elif source_block or re.match(r'^(?:def \w+\(|from \w+ import |import \w+|assert\s|(?:if|elif|else|try|except|for)\b.*:\s*$|raise\s|return\b|\w+\s*=)', stripped):
+            code_lines += 1
+            source_chars += len(stripped)
+        else:
+            prose_words += len(stripped.split())
+    return {'thinking_field_words': len(thinking.split()), 'inline_thinking_words': inline_words,
+            'visible_prose_words': prose_words, 'source_like_lines': code_lines,
+            'source_like_chars': source_chars, 'duplicate_visible_lines': repetitions}
+
+
+def execute(runtime, output, task, num_predict=400):
     task_id, title, spec, original, public, oracle = task
     mutant = task_id == '010'
     root = output / task_id
@@ -159,27 +188,30 @@ def execute(runtime, output, task):
     payload = {'model': MODEL, 'messages': [{'role': 'system', 'content': SYSTEM},
                                          {'role': 'user', 'content': prompt}],
                'think': False, 'stream': False, 'keep_alive': '10m',
-               'options': {'seed': 1, 'temperature': 0, 'num_ctx': 2048, 'num_predict': 400}}
+               'options': {'seed': 1, 'temperature': 0, 'num_ctx': 2048, 'num_predict': num_predict}}
     sent = time.perf_counter()
     response = request('/api/chat', payload)
     inference_s = round(time.perf_counter() - sent, 3)
     result = {'task': task_id, 'title': title, 'baseline': baseline_rev, 'candidate': None,
               'input_tokens': response['prompt_eval_count'], 'output_tokens': response['eval_count'],
               'inference_wall_s': inference_s, 'provider_load_s': round(response.get('load_duration', 0) / 1e9, 3),
-              'provider_cost_usd': 0, 'task_human_interventions': 0, 'correct': False, 'rollback': False}
+              'provider_cost_usd': 0, 'task_human_interventions': 0, 'correct': False, 'rollback': False,
+              'reapplied': False, 'complete_candidate': False, 'merge_ready': False,
+              'done_reason': response.get('done_reason'),
+              'generation_counts': generation_counts(response['message'])}
     answer = response['message']['content'].strip()
     fence = re.fullmatch(r'```(?:python|py)?\s*\n(.*?)\n```', answer, flags=re.S)
     answer = ((fence.group(1) if fence else answer).strip() + '\n')
-    (root / 'model-response.txt').write_text(answer, encoding='utf-8')
     name = 'added_test.py' if mutant else 'fixture.py'
     try:
         if response.get('done_reason') != 'stop':
-            raise ValueError('incomplete model response: ' + str(response.get('done_reason')))
+            raise ValueError('incomplete model response')
         validate(answer, mutant)
     except (SyntaxError, AssertionError, ValueError) as err:
-        result.update(reason=f'candidate rejected before execution: {type(err).__name__}: {err}',
+        result.update(reason=f'candidate rejected before execution: {type(err).__name__}',
                       wall_s=round(time.perf_counter() - started, 3), logs=logs)
         return result
+    result['complete_candidate'] = True
     (work / name).write_text(answer, encoding='utf-8', newline='\n')
     git(root, work, 'switch', '-c', 'candidate')
     git(root, work, 'add', '--', name)
@@ -221,7 +253,8 @@ def execute(runtime, output, task):
         replay = guard(runtime, 'oracle', logs)
         reapplied = (replay.returncode == 0 and 'ORACLE_PASS' in replay.stdout)
     result['reapplied'] = reapplied and git(root, work, 'rev-parse', 'HEAD') == result['candidate'] and not git(root, work, 'status', '--porcelain', '--untracked-files=no')
-    if not result['correct'] or not result['rollback'] or not result['reapplied']:
+    result['merge_ready'] = result['correct'] and result['rollback'] and result['reapplied']
+    if not result['merge_ready']:
         result['reason'] = 'one or more acceptance / rollback / reapply checks failed; no retry'
     result.update(wall_s=round(time.perf_counter() - started, 3), logs=logs)
     return result
@@ -231,6 +264,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('tested_pilot_launcher', type=Path)
     ap.add_argument('disposable_output', type=Path)
+    ap.add_argument('--num-predict', type=int, choices=(400, 1024), default=400)
     args = ap.parse_args()
     path = args.tested_pilot_launcher.resolve()
     if sha(path) != LAUNCHER_DIGEST:
@@ -244,10 +278,11 @@ def main():
     args.disposable_output.mkdir()
     out = args.disposable_output.resolve()
     (out / 'run.json').write_text(json.dumps({'wasmtime_policy': runtime.POLICY, 'model_digest': MODEL_DIGEST,
-        'fixture_source_sha256': sha(Path(__file__).with_name('fixtures.py')), 'ollama': request('/api/version')}, indent=2), encoding='utf-8')
+        'fixture_source_sha256': sha(Path(__file__).with_name('fixtures.py')), 'ollama': request('/api/version'),
+        'num_predict': args.num_predict}, indent=2), encoding='utf-8')
     full = []
     for task in TASKS:
-        result = execute(runtime, out, task)
+        result = execute(runtime, out, task, args.num_predict)
         full.append(result)
         (out / 'results.json').write_text(json.dumps(full, indent=2), encoding='utf-8')
         print(json.dumps({k: v for k, v in result.items() if k != 'logs'}), flush=True)

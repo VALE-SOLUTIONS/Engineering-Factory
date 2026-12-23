@@ -6,7 +6,7 @@
 
 ## Fixed suite: Tasks 002–010
 
-[`fixtures.py`](fixtures.py) fixes the nine synthetic contracts, known-bad sources, visible tests, and acceptance oracles (or the correct behavioral reference for the test-only mutation task). See [the run report](../results/EF-baseline-002-010.md) for outcomes and failed checks. These cases form the baseline, not a separate holdout for later tuning.
+[`fixtures.py`](fixtures.py) fixes the nine synthetic contracts, known-bad sources, visible tests, and acceptance oracles (or the correct behavioral reference for the test-only mutation task). See the [original 400-token run](../results/EF-baseline-002-010.md) and the [separately recorded 1,024-token rerun](../results/EF-baseline-002-010-rerun-1024.md). These cases form the baseline, not a separate holdout for later tuning.
 
 - A single host coordinator uses the existing local Ollama endpoint for one tool-free text inference per task, sequentially. The model sees a synthetic contract, baseline source, and visible test body only. It never receives acceptance sources, production data, credentials, tools, repository access, or guest network access. This measures a narrowly scoped local completion workflow; it is not a same-model repeat of Pilot 001 or a multi-agent system.
 - A fresh no-remote Git fixture and disposable WASI workspace are used for each task. The [same pinned launcher](../pilot-001/README.md) reruns filesystem, network and credential controls before any fixture execution. The host enforces a narrow static candidate shape and checks file integrity around guest runs. All fixture/test Python executes in Wasmtime, never with host Python. Stop on isolation or evidence infrastructure failure.
@@ -15,10 +15,13 @@
 
 ## Replay under the tested conditions
 
+This is an optional, manually invoked repository workflow. It does not hook into Hermes, alter skills or permissions, or participate in normal task execution.
+
 Set up the verified Pilot 001 runtime in a disposable directory as described in its replay instructions. The baseline runner checks the Pilot 001 launcher digest and the existing `qwen3:4b` model digest; it does not pull a model, start a new service, or use another endpoint. Copy `fixtures.py` and `run.py` to an inspectable host directory. On the Windows host, using trusted host Python:
 
 ```text
-python -B run.py PATH_TO_DISPOSABLE_PILOT/launcher.py PATH_TO_NEW_DISPOSABLE_RUN
+python -B run.py PATH_TO_DISPOSABLE_PILOT/launcher.py PATH_TO_NEW_DISPOSABLE_RUN --num-predict 400
+python -B run.py PATH_TO_DISPOSABLE_PILOT/launcher.py PATH_TO_ANOTHER_NEW_RUN --num-predict 1024
 ```
 
-Read `run.json` and `results.json` in the new output directory. Per-task fixture worktrees, revisions, first responses, evidence, and candidate diffs remain local; do not publish raw runtime logs or host paths. Repeated model runs can differ even with a pinned model and decoding options. Save timing and failed attempts separately instead of replacing an earlier observation.
+Read `run.json` and `results.json` in the new output directory. Per-task fixture worktrees, revisions and any admitted candidate diffs remain local. The runner records completion status and aggregate generation counts; it does not save raw responses or reasoning traces. Do not publish raw runtime logs or host paths. Repeated model runs can differ even with a pinned model and decoding options. Save timing and failed attempts separately instead of replacing an earlier observation.
