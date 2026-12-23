@@ -142,7 +142,8 @@ def generation_counts(message):
             'source_like_chars': source_chars, 'duplicate_visible_lines': repetitions}
 
 
-def execute(runtime, output, task, num_predict=400, *, control_source=None):
+def execute(runtime, output, task, num_predict=400, *, control_source=None, model=MODEL,
+            replay_mutant=False):
     task_id, title, spec, original, public, oracle = task
     mutant = task_id == '010'
     root = output / task_id
@@ -185,7 +186,7 @@ def execute(runtime, output, task, num_predict=400, *, control_source=None):
             raise RuntimeError(f'Independent oracle did not reject baseline for {task_id}')
     prompt = (f'Contract: {spec}\nTarget: {"new file added_test.py" if mutant else "replacement fixture.py"}.\n'
               f'Current fixture.py:\n{original}\nVisible test body:\n{public}')
-    payload = {'model': MODEL, 'messages': [{'role': 'system', 'content': SYSTEM},
+    payload = {'model': model, 'messages': [{'role': 'system', 'content': SYSTEM},
                                          {'role': 'user', 'content': prompt}],
                'think': False, 'stream': False, 'keep_alive': '10m',
                'options': {'seed': 1, 'temperature': 0, 'num_ctx': 2048, 'num_predict': num_predict}}
@@ -231,13 +232,17 @@ def execute(runtime, output, task, num_predict=400, *, control_source=None):
     patch = ''.join(difflib.unified_diff(([] if mutant else original.splitlines(keepends=True)),
                     answer.splitlines(keepends=True), fromfile='/dev/null' if mutant else 'a/' + name, tofile='b/' + name))
     (root / 'candidate.diff').write_text(patch, encoding='utf-8', newline='\n')
-    if mutant:
+    def against_mutant_and_reference():
         bad = guard(runtime, 'added_test', logs)
         code.write_text(oracle, encoding='utf-8', newline='\n')
         try:
             good = guard(runtime, 'added_test', logs)
         finally:
             code.write_text(original, encoding='utf-8', newline='\n')
+        return bad, good
+
+    if mutant:
+        bad, good = against_mutant_and_reference()
         result['correct'] = (bad.returncode == 1 and 'AssertionError' in bad.stderr and good.returncode == 0
                              and guard(runtime, 'public', logs).returncode == 0)
     else:
@@ -254,6 +259,13 @@ def execute(runtime, output, task, num_predict=400, *, control_source=None):
     git(root, work, 'switch', 'candidate')
     if mutant:
         reapplied = (work / name).read_text(encoding='utf-8') == answer
+        if replay_mutant:
+            bad, good = against_mutant_and_reference()
+            result['reapplied_mutant_exit'] = bad.returncode
+            result['reapplied_mutant_assertion'] = 'AssertionError' in bad.stderr
+            result['reapplied_reference_exit'] = good.returncode
+            reapplied = (reapplied and bad.returncode == 1 and result['reapplied_mutant_assertion']
+                         and good.returncode == 0)
     else:
         replay = guard(runtime, 'oracle', logs)
         reapplied = (replay.returncode == 0 and 'ORACLE_PASS' in replay.stdout)

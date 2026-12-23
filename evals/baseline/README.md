@@ -17,6 +17,8 @@
 
 [Tasks 002 and 010](../results/EF-controls-002-010.md) also have a separate, no-inference control run. Copy `controls.py` alongside the baseline scripts and run it with the pinned launcher and a fresh disposable output directory. Do not count these runs as model completions.
 
+The [two-task local alternate-model comparison](../results/EF-alternate-002-010.md) is recorded separately from both baselines and the controls. Its runner pins the installed model and, for 010, repeats the same mutant and correct-reference checks after reapplication.
+
 ## Replay under the tested conditions
 
 This is an optional, manually invoked repository workflow. It does not hook into Hermes, alter skills or permissions, or participate in normal task execution.
